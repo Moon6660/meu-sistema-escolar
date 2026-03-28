@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Meu Sistema Escolar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo-area">
+                <h2>🏫 Meu Sistema</h2>
+                <p>Escolar</p>
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item active" data-page="dashboard">
+                    <span class="icon">🏠</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-page="planejamento">
+                    <span class="icon">📅</span>
+                    <span>Planejamento</span>
+                </a>
+                <div class="menu-dropdown">
+                    <a href="#" class="menu-item" id="turmasBtn">
+                        <span class="icon">👨‍🎓</span>
+                        <span>Turmas</span>
+                        <span class="arrow">▼</span>
+                    </a>
+                    <div class="submenu" id="submenuTurmas">
+                        <a href="#" class="submenu-item" data-turma="6ano">6º ano</a>
+                        <a href="#" class="submenu-item" data-turma="7a">7º A</a>
+                        <a href="#" class="submenu-item" data-turma="7b">7º B</a>
+                        <a href="#" class="submenu-item" data-turma="89juntos">8º/9º</a>
+                    </div>
+                </div>
+                <a href="#" class="menu-item" data-page="relatorios">
+                    <span class="icon">📊</span>
+                    <span>Relatórios</span>
+                </a>
+                <a href="#" class="menu-item" data-page="configuracoes">
+                    <span class="icon">⚙️</span>
+                    <span>Configurações</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="sairBtn" class="menu-item">
+                    <span class="icon">🚪</span>
+                    <span>Sair</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="user-info">
+                    <span>👩‍🏫 Professora Sahory</span>
+                </div>
+            </div>
+            
+            <div id="contentArea">
+                <div id="dashboardPage">
+                    <div class="cards-grid">
+                        <div class="card"><div class="card-icon">👨‍🎓</div><div class="card-info"><h3>Total de Alunos</h3><p class="card-number">47</p><a href="#" id="verTurmasLink" class="card-link">Ver turmas →</a></div></div>
+                        <div class="card"><div class="card-icon">📚</div><div class="card-info"><h3>Aulas Hoje</h3><p class="card-number">5</p><a href="#" id="verGradeLink" class="card-link">Ver grade →</a></div></div>
+                        <div class="card"><div class="card-icon">⭐</div><div class="card-info"><h3>Média Geral</h3><p class="card-number" id="mediaGeralDashboard">0</p><a href="#" id="verNotasLink" class="card-link">Ver notas →</a></div></div>
+                        <div class="card"><div class="card-icon">⚠️</div><div class="card-info"><h3>Pendências</h3><p class="card-number" id="pendenciasDashboard">0</p><a href="#" id="resolverLink" class="card-link">Resolver →</a></div></div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="card frequencia-card">
+                            <h3>📊 Frequência Mensal</h3>
+                            <div class="progress-bar">
+                                <div class="progress" id="progressBarMensal" style="width: 0%"></div>
+                            </div>
+                            <p class="progress-text" id="frequenciaMediaTexto">Nenhum dado de presença lançado ainda</p>
+                            <div class="turmas-frequencia" id="turmasFrequenciaLista">
+                                <div class="turma-freq"><span>6º ano</span><span>Sem dados</span></div>
+                                <div class="turma-freq"><span>7º A</span><span>Sem dados</span></div>
+                                <div class="turma-freq"><span>7º B</span><span>Sem dados</span></div>
+                                <div class="turma-freq"><span>8º/9º</span><span>Sem dados</span></div>
+                            </div>
+                            <div class="alert" id="alertaBaixaFrequencia">📌 Nenhum dado de presença lançado ainda. Acesse uma turma e comece a lançar!</div>
+                        </div>
+
+                        <div class="card atividades-card">
+                            <h3>📋 Atividades Recentes</h3>
+                            <div id="atividadesRecentesLista">
+                                <div class="atividade-item placeholder">
+                                    <span class="atividade-icon">📌</span>
+                                    <div>
+                                        <p>Nenhuma atividade registrada</p>
+                                        <small>Comece a lançar presenças ou notas</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card acesso-rapido">
+                            <h3>⚡ Acesso Rápido</h3>
+                            <div class="rapido-buttons">
+                                <button class="rapido-btn">📝 Lançar Presença</button>
+                                <button class="rapido-btn">📅 Planejar Semana</button>
+                                <button class="rapido-btn">⭐ Lançar Notas</button>
+                                <button class="rapido-btn">📊 Ver Relatórios</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="planejamentoPage" style="display: none;"><div class="card planejamento-card"><div class="planejamento-header"><h2>📅 Planejamento Diário</h2><div class="planejamento-selector"><label>Turma:</label><select id="planejamentoTurma"><option value="6ano">6º ano</option><option value="7a">7º A</option><option value="7b">7º B</option><option value="89juntos">8º/9º</option></select><label>Disciplina:</label><select id="planejamentoDisciplina"><option value="Inglês">Inglês</option><option value="Informática">Informática</option><option value="Ciências">Ciências</option></select><div class="mes-selector"><label>Mês:</label><select id="planejamentoMes"></select></div><button id="carregarPlanejamentoBtn" class="btn-planejamento">Carregar</button></div></div><div id="planejamentoConteudo"></div></div></div>
+                <div id="turmasPage" style="display: none;"><div id="turmaContent"></div></div>
+                <div id="relatoriosPage" style="display: none;"><div class="card relatorios-card"><h2>📊 Relatórios</h2><div class="relatorios-filtros"><div class="filtro-group"><label>Turma:</label><select id="relatorioTurma"><option value="6ano">6º ano</option><option value="7a">7º A</option><option value="7b">7º B</option><option value="89juntos">8º/9º</option></select></div><div class="filtro-group"><label>Disciplina:</label><select id="relatorioDisciplina"><option value="Inglês">Inglês</option><option value="Informática">Informática</option><option value="Ciências">Ciências</option></select></div></div><div class="relatorios-cards"><div class="relatorio-card" data-tipo="turma"><div class="relatorio-card-icon">📊</div><h3>Relatório da Turma</h3><p>Médias, notas e desempenho geral</p><button class="btn-relatorio" data-tipo="turma">Gerar</button></div><div class="relatorio-card" data-tipo="frequencia"><div class="relatorio-card-icon">📝</div><h3>Relatório de Frequência</h3><p>Percentual de presença de cada aluno</p><button class="btn-relatorio" data-tipo="frequencia">Gerar</button></div><div class="relatorio-card" data-tipo="notas"><div class="relatorio-card-icon">⭐</div><h3>Relatório de Notas</h3><p>Todas as notas e médias da turma</p><button class="btn-relatorio" data-tipo="notas">Gerar</button></div></div><div class="relatorios-export"><h3>Exportar</h3><div class="export-buttons"><button id="exportarPDFBtn" class="btn-export-pdf">Exportar PDF</button><button id="exportarWordBtn" class="btn-export-word">Exportar Word</button><button id="exportarBackupBtn" class="btn-export-backup">Exportar Backup (JSON)</button></div></div><div class="relatorios-import"><h3>Importar Backup</h3><div class="import-area"><input type="file" id="importarBackupFile" accept=".json"><button id="importarBackupBtn" class="btn-import">Restaurar Dados</button></div></div><div class="relatorios-preview"><h3>Pré-visualização</h3><div id="previewContent" class="preview-content"><p>Selecione um tipo de relatório para visualizar.</p></div></div></div></div>
+                <div id="configuracoesPage" style="display: none;"><div class="card"><h2>Configurações</h2><div class="config-ano"><label>Ano Letivo:</label><select id="configAno"><option value="2024">2024</option><option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option><option value="2028">2028</option></select><button id="salvarConfigAno" class="btn-config">Salvar</button><p class="config-obs">Os dados de anos anteriores continuam salvos.</p></div></div></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        const alunosData = {
+            '6ano': ["Airton Maciel Serejo Leme","Daniel Moraes","Emily Gabriely Conceição Lopes","Geidison Vilelia Da Silva","João Vitor Dos Santos Costa","Maria Clara Vilaça Godoi","Natiele Campos Oliveira Dos Santos","Mariana Emmanuely Rabelo Almeida","Rhayane Lopes Da Silva","Thalyson Costa Carvalho","Wanderson Moreira Menezes","Weryck Luiz Serejo Muninz"],
+            '7a': ["Antony Julio Da Silva Enes","Arielson De Oliveira Rabelo","Clarissy Maria Rosa De Carvalho","Emanuelle Victoria Conceição Da Silva","Fhelypy Ferreira Sales","Izadora Silva Santos","João Miguel Silva Carvalho","Lara Victoria Queiroz Lopes","Lucivaldo Freitas Da Silva","Miguel Santos Da Silva"],
+            '7b': ["Cledeany Larissa Silva E Silva","Dandara Marques Santana","Erica Vitoria Menezes Mendonça","Hadara Sophia Oliveira Pires","João Gabriel Silva Vieira","Joaquim Pereira Almeida","Kaylan Vilaça Serejo","Leanne Lays Dos Santos Costa","Lucinaldo Freitas Da Silva","Maria Victoria Nascimento Dos Santos","Willian Brayan Lima De Souza"],
+            '89juntos': {'8ano': ["Janiely Cristina Vieira Da Silva","Jhamely Raysa Silva Bandeira","Jessica Botelho Laune","Jose Messias Gama Dos Santos","Lehonel Ray Santos Silva","Patricia Dos Santos Dias","Paulo Arthur Batista Marques","Raiane Campos Oliveira Dos Santos","Waleska Moreira Menezes"],'9ano': ["Davy Morais De Souza","Jhémily Peróla Silva Bandeira","Maria Priscila Menezes Carvalho","Raissa Campos De Oliveira Dos Santos","Samara Vitoria Costa Gonçalves"]}
+        };
+        const turmaNomes = {'6ano':'6º ano','7a':'7º A','7b':'7º B','89juntos':'8º/9º'};
+        const disciplinasPorTurma = {'6ano':['Inglês','Informática'],'7a':['Inglês','Informática','Ciências'],'7b':['Inglês','Informática'],'89juntos':['Inglês','Informática','Ciências']};
+        const mesesNomes = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+        let anoSelecionado = 2026;
+        let previewAtual = '';
+        function atualizarDashboard() {
+            const hoje = new Date();
+            const mesAtual = hoje.getMonth();
+            const anoAtual = anoSelecionado;
+            const diasNoMes = new Date(anoAtual, mesAtual + 1, 0).getDate();
+            
+            const turmas = ['6ano', '7a', '7b', '89juntos'];
+            let frequenciasTurmas = [];
+            let todosAlunosBaixaFrequencia = [];
+            let somaNotasGeral = 0;
+            let totalNotas = 0;
+            let temDadosPresenca = false;
+            
+            for (let turmaId of turmas) {
+                let alunosList = [];
+                if (turmaId === '89juntos') {
+                    alunosList = [...alunosData['89juntos']['8ano'], ...alunosData['89juntos']['9ano']];
+                } else {
+                    alunosList = alunosData[turmaId];
+                }
+                
+                let somaPercentuais = 0;
+                let alunosComBaixaFrequencia = [];
+                let temDadosTurma = false;
+                let disciplinas = disciplinasPorTurma[turmaId];
+                for (let disciplina of disciplinas) {
+                    let atividades = JSON.parse(localStorage.getItem('atividades_' + turmaId + '_' + disciplina) || '[]');
+                    for (let aluno of alunosList) {
+                        let somaNotasAluno = 0;
+                        let countNotas = 0;
+                        for (let atividade of atividades) {
+                            let nota = localStorage.getItem('nota_' + turmaId + '_' + disciplina + '_' + atividade.id + '_' + aluno);
+                            if (nota && nota !== '') {
+                                somaNotasAluno += parseFloat(nota);
+                                countNotas++;
+                            }
+                        }
+                        if (countNotas > 0) {
+                            somaNotasGeral += (somaNotasAluno / countNotas);
+                            totalNotas++;
+                        }
+                    }
+                }
+                
+                for (let aluno of alunosList) {
+                    let faltas = 0;
+                    let temPresenca = false;
+                    for (let dia = 1; dia <= diasNoMes; dia++) {
+                        let valor = localStorage.getItem('presenca_' + turmaId + '_' + aluno + '_' + anoAtual + '_' + (mesAtual + 1) + '_' + dia);
+                        if (valor !== null && valor !== '') {
+                            temPresenca = true;
+                            temDadosPresenca = true;
+                            temDadosTurma = true;
+                        }
+                        if (valor === 'A') faltas++;
+                    }
+                    
+                    let percentual;
+                    if (temPresenca) {
+                        percentual = ((diasNoMes - faltas) / diasNoMes * 100).toFixed(1);
+                        somaPercentuais += parseFloat(percentual);
+                        if (percentual < 75) {
+                            alunosComBaixaFrequencia.push({ nome: aluno, percentual: percentual, turma: turmaNomes[turmaId] });
+                        }
+                    } else {
+                        percentual = 100;
+                        somaPercentuais += 100;
+                    }
+                }
+                
+                let mediaTurma;
+                if (temDadosTurma) {
+                    mediaTurma = (somaPercentuais / alunosList.length).toFixed(1);
+                } else {
+                    mediaTurma = '0';
+                }
+                frequenciasTurmas.push({ turma: turmaNomes[turmaId], media: mediaTurma, temDados: temDadosTurma });
+                todosAlunosBaixaFrequencia.push(...alunosComBaixaFrequencia);
+            }
+            
+            // Média geral mensal
+            let somaGeral = 0;
+            let turmasComDados = 0;
+            for (let f of frequenciasTurmas) {
+                if (f.temDados) {
+                    somaGeral += parseFloat(f.media);
+                    turmasComDados++;
+                }
+            }
+            let mediaGeral = turmasComDados > 0 ? (somaGeral / turmasComDados).toFixed(1) : '0';
+            
+            // Média geral de notas
+            let mediaNotasGeral = totalNotas > 0 ? (somaNotasGeral / totalNotas).toFixed(1) : '0';
+            document.getElementById('mediaGeralDashboard').innerText = mediaNotasGeral;
+            
+            const progressBar = document.getElementById('progressBarMensal');
+            const progressText = document.getElementById('frequenciaMediaTexto');
+            if (progressBar) {
+                let percentualBarra = temDadosPresenca ? parseFloat(mediaGeral) : 0;
+                progressBar.style.width = percentualBarra + '%';
+                if (temDadosPresenca) {
+                    progressText.innerHTML = mediaGeral + '% de presença média neste mês';
+                } else {
+                    progressText.innerHTML = 'Nenhum dado de presença lançado ainda';
+                }
+            }
+            
+            const turmasLista = document.getElementById('turmasFrequenciaLista');
+            if (turmasLista) {
+                turmasLista.innerHTML = '';
+                for (let t of frequenciasTurmas) {
+                    let valorExibicao = t.temDados ? t.media + '%' : 'Sem dados';
+                    turmasLista.innerHTML += '<div class="turma-freq"><span>' + t.turma + '</span><span>' + valorExibicao + '</span></div>';
+                }
+            }
+            
+            const alertaDiv = document.getElementById('alertaBaixaFrequencia');
+            if (alertaDiv) {
+                if (!temDadosPresenca) {
+                    alertaDiv.innerHTML = '📌 Nenhum dado de presença lançado ainda. Acesse uma turma e comece a lançar!';
+                    alertaDiv.style.background = '#f1f5f9';
+                    alertaDiv.style.color = '#64748b';
+                } else if (todosAlunosBaixaFrequencia.length > 0) {
+                    let alertaHtml = '⚠️ Alunos com baixa frequência (&lt;75%):<br>';
+                    for (let aluno of todosAlunosBaixaFrequencia.slice(0, 5)) {
+                        alertaHtml += '• ' + aluno.turma + ' - ' + aluno.nome + ' (' + aluno.percentual + '%)<br>';
+                    }
+                    if (todosAlunosBaixaFrequencia.length > 5) {
+                        alertaHtml += '• + ' + (todosAlunosBaixaFrequencia.length - 5) + ' outros alunos';
+                    }
+                    alertaDiv.innerHTML = alertaHtml;
+                    alertaDiv.style.background = '#fef3c7';
+                    alertaDiv.style.color = '#b45309';
+                } else {
+                    alertaDiv.innerHTML = '✅ Todos os alunos estão com frequência acima de 75%';
+                    alertaDiv.style.background = '#e6f7e6';
+                    alertaDiv.style.color = '#22c55e';
+                }
+            }
+            
+            const pendenciasDiv = document.getElementById('pendenciasDashboard');
+            if (pendenciasDiv) {
+                pendenciasDiv.innerText = todosAlunosBaixaFrequencia.length;
+            }
+            
+            atualizarAtividadesRecentes();
+        }
+
+        function atualizarAtividadesRecentes() {
+            const container = document.getElementById('atividadesRecentesLista');
+            if (!container) return;
+            
+            let temPresenca = false;
+            let temNotas = false;
+            let temPlanejamento = false;
+            let faltasJustificadas = 0;
+            const turmas = ['6ano', '7a', '7b', '89juntos'];
+            const hoje = new Date();
+            const mesAtual = hoje.getMonth() + 1;
+            const anoAtual = anoSelecionado;
+            const diasNoMes = new Date(anoAtual, mesAtual - 1, 0).getDate();
+            
+            for (let turmaId of turmas) {
+                let alunosList = [];
+                if (turmaId === '89juntos') {
+                    alunosList = [...alunosData['89juntos']['8ano'], ...alunosData['89juntos']['9ano']];
+                } else {
+                    alunosList = alunosData[turmaId];
+                }
+                
+                // Verificar presenças
+                for (let aluno of alunosList) {
+                    for (let dia = 1; dia <= diasNoMes; dia++) {
+                        let valor = localStorage.getItem('presenca_' + turmaId + '_' + aluno + '_' + anoAtual + '_' + mesAtual + '_' + dia);
+                        if (valor && valor !== '') {
+                            temPresenca = true;
+                            if (valor === 'FJ') faltasJustificadas++;
+                        }
+                    }
+                }
+                
+                // Verificar notas
+                let disciplinas = disciplinasPorTurma[turmaId];
+                for (let disciplina of disciplinas) {
+                    let atividadesNotas = JSON.parse(localStorage.getItem('atividades_' + turmaId + '_' + disciplina) || '[]');
+                    if (atividadesNotas.length > 0) {
+                        temNotas = true;
+                    }
+                    for (let atividade of atividadesNotas) {
+                        for (let aluno of alunosList) {
+                            let nota = localStorage.getItem('nota_' + turmaId + '_' + disciplina + '_' + atividade.id + '_' + aluno);
+                            if (nota && nota !== '') {
+                                temNotas = true;
+                            }
+                        }
+                    }
+                }
+                
+                // Verificar planejamento
+                for (let disciplina of disciplinas) {
+                    for (let dia = 1; dia <= diasNoMes; dia++) {
+                        let planejamento = localStorage.getItem('planejamento_' + turmaId + '_' + disciplina + '_' + anoAtual + '_' + (mesAtual-1) + '_' + dia);
+                        if (planejamento) {
+                            temPlanejamento = true;
+                        }
+                    }
+                }
+            }
+            
+            container.innerHTML = '';
+            
+            if (!temPresenca && !temNotas && !temPlanejamento) {
+                container.innerHTML = `
+                    <div class="atividade-item placeholder">
+                        <span class="atividade-icon">📌</span>
+                        <div>
+                            <p>Nenhuma atividade registrada</p>
+                            <small>Comece a lançar presenças ou notas</small>
+                        </div>
+                    </div>
+                `;
+            } else {
+                if (temPresenca) {
+                    container.innerHTML += `
+                        <div class="atividade-item">
+                            <span class="atividade-icon">✓</span>
+                            <div>
+                                <p>Presenças lançadas</p>
+                                <small>Registros de frequência salvos</small>
+                            </div>
+                        </div>
+                    `;
+                }
+                if (temNotas) {
+                    container.innerHTML += `
+                        <div class="atividade-item">
+                            <span class="atividade-icon">⭐</span>
+                            <div>
+                                <p>Notas lançadas</p>
+                                <small>Avaliações registradas</small>
+                            </div>
+                        </div>
+                    `;
+                }
+                if (temPlanejamento) {
+                    container.innerHTML += `
+                        <div class="atividade-item">
+                            <span class="atividade-icon">📅</span>
+                            <div>
+                                <p>Planejamento salvo</p>
+                                <small>Aulas planejadas</small>
+                            </div>
+                        </div>
+                    `;
+                }
+                if (faltasJustificadas > 0) {
+                    container.innerHTML += `
+                        <div class="atividade-item warning">
+                            <span class="atividade-icon">⚠️</span>
+                            <div>
+                                <p>${faltasJustificadas} falta(s) justificada(s)</p>
+                                <small>Documentação pendente</small>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function preencherSeletorMeses() {
+            const mesSelect = document.getElementById('planejamentoMes');
+            if (mesSelect) {
+                mesSelect.innerHTML = '';
+                for (let i = 0; i < 12; i++) {
+                    const option = document.createElement('option');
+                    option.value = i;
+                    option.textContent = mesesNomes[i];
+                    mesSelect.appendChild(option);
+                }
+                const hoje = new Date();
+                mesSelect.value = hoje.getMonth();
+            }
+        }
+        
+        function carregarConfigAno() {
+            const anoSalvo = localStorage.getItem('anoLetivo');
+            if (anoSalvo) anoSelecionado = parseInt(anoSalvo);
+            const configAno = document.getElementById('configAno');
+            if (configAno) configAno.value = anoSelecionado;
+            atualizarDashboard();
+        }
+        
+        function salvarConfigAno() {
+            const configAno = document.getElementById('configAno');
+            if (configAno) {
+                anoSelecionado = parseInt(configAno.value);
+                localStorage.setItem('anoLetivo', anoSelecionado);
+                alert('Ano letivo alterado para ' + anoSelecionado);
+                atualizarDashboard();
+            }
+        }
+
+        function exportarParaPDF() {
+            const previewDiv = document.getElementById('previewContent');
+            if (previewDiv.innerHTML.includes('Selecione um tipo')) { alert('Primeiro gere um relatório'); return; }
+            const element = document.getElementById('previewContent');
+            html2pdf().set({ margin: 0.5, filename: 'relatorio.pdf', image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } }).from(element).save();
+        }
+        
+        function exportarParaWord() {
+            const previewDiv = document.getElementById('previewContent');
+            if (previewDiv.innerHTML.includes('Selecione um tipo')) { alert('Primeiro gere um relatório'); return; }
+            const conteudo = previewDiv.innerHTML;
+            const data = new Date().toLocaleString('pt-BR');
+            const htmlContent = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Relatório</title><style>body{font-family:Arial;margin:40px;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #ccc;padding:8px;}th{background:#f5f5f5;}</style></head><body><h1>Relatório</h1><p>Gerado em: ' + data + '</p>' + conteudo + '</body></html>';
+            const blob = new Blob([htmlContent], { type: 'application/msword' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'relatorio.doc';
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+        
+        function exportarBackup() {
+            const dados = {};
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key !== 'logado') dados[key] = localStorage.getItem(key);
+            }
+            const blob = new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'backup_sistema.json';
+            link.click();
+            URL.revokeObjectURL(link.href);
+            alert('Backup exportado!');
+        }
+        
+        function importarBackup() {
+            const fileInput = document.getElementById('importarBackupFile');
+            if (!fileInput.files[0]) { alert('Selecione um arquivo'); return; }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const dados = JSON.parse(e.target.result);
+                    let contador = 0;
+                    for (const [key, value] of Object.entries(dados)) {
+                        localStorage.setItem(key, value);
+                        contador++;
+                    }
+                    alert(contador + ' itens restaurados. Recarregue a página.');
+                    if (confirm('Recarregar agora?')) location.reload();
+                } catch(error) { alert('Erro ao importar'); }
+            };
+            reader.readAsText(fileInput.files[0]);
+        }
+
+        function carregarPlanejamento() {
+            const turmaId = document.getElementById('planejamentoTurma').value;
+            const disciplina = document.getElementById('planejamentoDisciplina').value;
+            const mes = parseInt(document.getElementById('planejamentoMes').value);
+            const ano = anoSelecionado;
+            const container = document.getElementById('planejamentoConteudo');
+            const primeiroDia = new Date(ano, mes, 1);
+            const diasNoMes = new Date(ano, mes + 1, 0).getDate();
+            const primeiroDiaSemana = primeiroDia.getDay();
+            const diasAula = [1, 2, 3];
+            let html = '<div class="planejamento-mes"><h3>' + mesesNomes[mes] + ' / ' + ano + '</h3><div class="calendario-grid">';
+            html += '<div class="calendario-dia-nome">Dom</div><div class="calendario-dia-nome">Seg</div><div class="calendario-dia-nome">Ter</div><div class="calendario-dia-nome">Qua</div><div class="calendario-dia-nome">Qui</div><div class="calendario-dia-nome">Sex</div><div class="calendario-dia-nome">Sáb</div>';
+            for (let i = 0; i < primeiroDiaSemana; i++) html += '<div class="calendario-dia vazio"></div>';
+            for (let dia = 1; dia <= diasNoMes; dia++) {
+                const data = new Date(ano, mes, dia);
+                const isDiaAula = diasAula.includes(data.getDay());
+                const classeCor = isDiaAula ? 'dia-aula' : 'dia-folga';
+                const planejamentoKey = 'planejamento_' + turmaId + '_' + disciplina + '_' + ano + '_' + mes + '_' + dia;
+                let conteudoPlanejado = '';
+                let salvo = localStorage.getItem(planejamentoKey);
+                if (salvo) { try { conteudoPlanejado = JSON.parse(salvo).conteudo || ''; } catch(e) {} }
+                html += '<div class="calendario-dia ' + classeCor + '" data-dia="' + dia + '" data-turma="' + turmaId + '" data-disciplina="' + disciplina + '" data-ano="' + ano + '" data-mes="' + mes + '"><div class="dia-numero">' + dia + '</div><div class="dia-conteudo-preview">' + (conteudoPlanejado.substring(0,40) + (conteudoPlanejado.length>40?'...':'')) + '</div></div>';
+            }
+            html += '</div></div>';
+            html += '<div id="planejamentoModal" class="modal"><div class="modal-content"><span class="modal-fechar">&times;</span><h3 id="modalTitulo">Planejamento</h3><div class="modal-body"><div class="modal-campo"><label>Conteúdo da Aula:</label><textarea id="modalConteudo" rows="4"></textarea></div><div class="modal-campo"><label>Bloco de Notas:</label><textarea id="modalAnotacao" rows="3"></textarea></div><div class="modal-campo"><label>Anexar Arquivos:</label><input type="file" id="modalArquivo" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.txt"><div id="modalArquivosLista" class="arquivos-lista"></div></div></div><div class="modal-botoes"><button id="salvarPlanejamentoBtn" class="btn-salvar">Salvar</button><button id="fecharModalBtn" class="btn-cancelar">Cancelar</button></div></div></div>';
+            container.innerHTML = html;
+            adicionarEventosPlanejamento(turmaId, disciplina, ano, mes);
+        }
+
+        function adicionarEventosPlanejamento(turmaId, disciplina, ano, mes) {
+            const modal = document.getElementById('planejamentoModal');
+            const fecharBtn = document.querySelector('.modal-fechar');
+            const fecharModalBtn = document.getElementById('fecharModalBtn');
+            const salvarBtn = document.getElementById('salvarPlanejamentoBtn');
+            let diaAtual = null;
+            let arquivosTemp = [];
+            document.querySelectorAll('.calendario-dia:not(.vazio)').forEach(el => {
+                el.addEventListener('click', () => {
+                    diaAtual = el.dataset.dia;
+                    const key = 'planejamento_' + turmaId + '_' + disciplina + '_' + ano + '_' + mes + '_' + diaAtual;
+                    let salvo = localStorage.getItem(key);
+                    document.getElementById('modalConteudo').value = '';
+                    document.getElementById('modalAnotacao').value = '';
+                    document.getElementById('modalArquivosLista').innerHTML = '';
+                    arquivosTemp = [];
+                    if (salvo) {
+                        try {
+                            const dados = JSON.parse(salvo);
+                            document.getElementById('modalConteudo').value = dados.conteudo || '';
+                            document.getElementById('modalAnotacao').value = dados.anotacao || '';
+                        } catch(e) {}
+                    }
+                    modal.style.display = 'block';
+                });
+            });
+            const inputArquivo = document.getElementById('modalArquivo');
+            inputArquivo.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files);
+                files.forEach((file) => {
+                    arquivosTemp.push({ nome: file.name, tipo: file.type, blob: file });
+                    const div = document.createElement('div');
+                    div.className = 'arquivo-item';
+                    div.innerHTML = '<span>' + file.name + '</span><button class="remover-arquivo">❌</button>';
+                    document.getElementById('modalArquivosLista').appendChild(div);
+                });
+            });
+            document.getElementById('modalArquivosLista')?.addEventListener('click', (e) => {
+                if (e.target.classList.contains('remover-arquivo')) {
+                    const idx = Array.from(e.target.parentNode.parentNode.children).indexOf(e.target.parentNode);
+                    arquivosTemp.splice(idx, 1);
+                    e.target.parentNode.remove();
+                }
+            });
+            salvarBtn.addEventListener('click', () => {
+                const conteudo = document.getElementById('modalConteudo').value;
+                const anotacao = document.getElementById('modalAnotacao').value;
+                const arquivosParaSalvar = [];
+                const promises = arquivosTemp.map((arquivo) => new Promise((resolve) => {
+                    if (arquivo.blob) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            arquivosParaSalvar.push({ nome: arquivo.nome, tipo: arquivo.tipo, dados: e.target.result });
+                            resolve();
+                        };
+                        reader.readAsDataURL(arquivo.blob);
+                    } else resolve();
+                }));
+                Promise.all(promises).then(() => {
+                    const key = 'planejamento_' + turmaId + '_' + disciplina + '_' + ano + '_' + mes + '_' + diaAtual;
+                    localStorage.setItem(key, JSON.stringify({ conteudo: conteudo, anotacao: anotacao, arquivos: arquivosParaSalvar, data: new Date().toISOString() }));
+                    const diaEl = document.querySelector('.calendario-dia[data-dia="' + diaAtual + '"]');
+                    if (diaEl) {
+                        let preview = diaEl.querySelector('.dia-conteudo-preview');
+                        if (!preview) { preview = document.createElement('div'); preview.className = 'dia-conteudo-preview'; diaEl.appendChild(preview); }
+                        preview.textContent = conteudo.substring(0,40) + (conteudo.length>40?'...':'');
+                    }
+                    modal.style.display = 'none';
+                    alert('Planejamento salvo!');
+                });
+            });
+            const fechar = () => { modal.style.display = 'none'; };
+            fecharBtn.addEventListener('click', fechar);
+            fecharModalBtn.addEventListener('click', fechar);
+            window.addEventListener('click', (e) => { if (e.target === modal) fechar(); });
+        }
+
+        function carregarTurma(turmaId, mesSelecionado = null) {
+    const container = document.getElementById('turmaContent');
+    const nomeTurma = turmaNomes[turmaId];
+    const disciplinas = disciplinasPorTurma[turmaId];
+    let alunosList = [];
+    let isMista = false;
+    const hoje = new Date();
+    const mesAtual = mesSelecionado !== null ? mesSelecionado : hoje.getMonth();
+    const anoAtual = anoSelecionado;
+    const diasNoMes = new Date(anoAtual, mesAtual + 1, 0).getDate();
+    
+    if (turmaId === '89juntos') { 
+        isMista = true; 
+        alunosList = [...alunosData['89juntos']['8ano'], ...alunosData['89juntos']['9ano']]; 
+    } else { 
+        alunosList = alunosData[turmaId]; 
+    }
+    
+    let html = '<div class="turma-header">';
+    html += '<h2>' + nomeTurma + '</h2>';
+    html += '<div class="mes-selector-turma">';
+    html += '<label>Mês:</label>';
+    html += '<select id="turmaMesSelect">';
+    for (let i = 0; i < 12; i++) {
+        html += '<option value="' + i + '"' + (i === mesAtual ? ' selected' : '') + '>' + mesesNomes[i] + '</option>';
+    }
+    html += '</select>';
+    html += '<button id="carregarTurmaMesBtn" class="btn-carregar-mes">Carregar</button>';
+    html += '</div>';
+    html += '<div class="turma-tabs">';
+    html += '<button class="tab-btn active" data-tab="presenca">Presença</button>';
+    html += '<button class="tab-btn" data-tab="notas">Notas</button>';
+    html += '<button class="tab-btn" data-tab="alunos">Lista de Alunos</button>';
+    html += '</div>';
+    html += '</div>';
+    
+    // PRESENÇA
+    html += '<div id="tab-presenca" class="tab-content active">';
+    html += '<div class="card">';
+    html += '<h3>Chamada Diária - ' + mesesNomes[mesAtual] + ' / ' + anoAtual + '</h3>';
+    html += '<div class="presenca-table-container">';
+    html += '<table class="chamada-table">';
+    html += '<thead>';
+    html += '<tr><th>Nº</th><th>Aluno</th>';
+    for (let dia = 1; dia <= diasNoMes; dia++) {
+        html += '<th>' + dia + '</th>';
+    }
+    html += '<th>% Presença</th>';
+    html += '</tr>';
+    html += '</thead>';
+    html += '<tbody>';
+    
+    alunosList.forEach((aluno, idx) => {
+        let faltas = 0;
+        html += '<tr>';
+        html += '<td style="text-align:center">' + (idx + 1) + '</td>';
+        html += '<td class="aluno-nome-td">' + aluno + '</td>';
+        for (let dia = 1; dia <= diasNoMes; dia++) {
+            const key = 'presenca_' + turmaId + '_' + aluno + '_' + anoAtual + '_' + (mesAtual + 1) + '_' + dia;
+            let valor = localStorage.getItem(key) || '';
+            if (valor === 'A') faltas++;
+            html += '<td class="presenca-cell">';
+            html += '<select class="presenca-select" data-aluno="' + aluno + '" data-dia="' + dia + '" data-turma="' + turmaId + '" data-mes="' + (mesAtual + 1) + '" data-ano="' + anoAtual + '">';
+            html += '<option value="" ' + (valor === '' ? 'selected' : '') + '>-</option>';
+            html += '<option value="P" ' + (valor === 'P' ? 'selected' : '') + '>P</option>';
+            html += '<option value="A" ' + (valor === 'A' ? 'selected' : '') + '>A</option>';
+            html += '<option value="FJ" ' + (valor === 'FJ' ? 'selected' : '') + '>FJ</option>';
+            html += '</select>';
+            html += '</td>';
+        }
+        let percentual = ((diasNoMes - faltas) / diasNoMes * 100).toFixed(1);
+        let classe = percentual >= 75 ? 'status-ok' : (percentual >= 50 ? 'status-atencao' : 'status-critico');
+        html += '<td class="' + classe + '">' + percentual + '%</td>';
+        html += '</tr>';
+    });
+    
+    html += '</tbody>';
+    html += '</table>';
+    html += '</div>';
+    html += '<div class="legenda-presenca">';
+    html += '<span><strong>Legenda:</strong></span>';
+    html += '<span>P = Presente</span>';
+    html += '<span>A = Ausente</span>';
+    html += '<span>FJ = Falta Justificada</span>';
+    html += '</div>';
+    html += '<button class="btn-salvar-presenca">Salvar Presença</button>';
+    html += '</div>';
+    html += '</div>';
+    
+    // NOTAS
+    html += '<div id="tab-notas" class="tab-content">';
+    html += '<div class="card">';
+    html += '<h3>Notas</h3>';
+    html += '<div class="disciplinas-notas">';
+    for (let i = 0; i < disciplinas.length; i++) {
+        html += '<button class="disciplina-tab ' + (i === 0 ? 'active' : '') + '" data-disciplina="' + disciplinas[i] + '">' + disciplinas[i] + '</button>';
+    }
+    html += '</div>';
+    html += '<div id="notas-content">';
+    
+    for (let idx = 0; idx < disciplinas.length; idx++) {
+        let disciplina = disciplinas[idx];
+        let atividades = JSON.parse(localStorage.getItem('atividades_' + turmaId + '_' + disciplina) || '[]');
+        html += '<div class="disciplina-notas-content ' + (idx === 0 ? 'active' : '') + '" data-disciplina="' + disciplina + '">';
+        html += '<div class="notas-header">';
+        html += '<button class="btn-add-atividade" data-disciplina="' + disciplina + '">+ Nova Atividade</button>';
+        html += '</div>';
+        html += '<div class="notas-table-container">';
+        html += '<table class="notas-table-simples">';
+        html += '<thead><tr><th>Aluno</th>';
+        for (let a of atividades) {
+            html += '<th>' + a.nome + ' <button class="btn-excluir-atividade-pequeno" data-disciplina="' + disciplina + '" data-atividade-id="' + a.id + '">🗑️</button></th>';
+        }
+        html += '<th>Média</th></tr></thead>';
+        html += '<tbody>';
+        for (let aluno of alunosList) {
+            let soma = 0;
+            let count = 0;
+            html += '<tr>';
+            html += '<td class="aluno-nome-td">' + aluno + '</td>';
+            for (let atividade of atividades) {
+                let nota = localStorage.getItem('nota_' + turmaId + '_' + disciplina + '_' + atividade.id + '_' + aluno) || '';
+                if (nota !== '') {
+                    soma += parseFloat(nota);
+                    count++;
+                }
+                html += '<td><input type="number" class="nota-input-simples" value="' + nota + '" step="0.5" min="0" max="10" data-turma="' + turmaId + '" data-disciplina="' + disciplina + '" data-atividade="' + atividade.id + '" data-aluno="' + aluno + '"></td>';
+            }
+            let media = count > 0 ? (soma / count).toFixed(1) : '0.0';
+            html += '<td class="media-nota">' + media + '</td>';
+            html += '</tr>';
+        }
+        html += '</tbody>';
+        html += '</table>';
+        html += '</div>';
+        html += '</div>';
+    }
+    
+    html += '</div>';
+    html += '</div>';
+    html += '</div>';
+    
+    // LISTA DE ALUNOS
+    html += '<div id="tab-alunos" class="tab-content">';
+    html += '<div class="card">';
+    html += '<h3>Lista de Alunos</h3>';
+    html += '<p class="lista-descricao">Abaixo estão todos os alunos matriculados nesta turma.</p>';
+    
+    if (isMista) {
+        html += '<div class="lista-separador">';
+        html += '<h4>8º Ano <span class="badge">' + alunosData['89juntos']['8ano'].length + ' alunos</span></h4>';
+        html += '<ul class="lista-alunos-moderna">';
+        for (let i = 0; i < alunosData['89juntos']['8ano'].length; i++) {
+            html += '<li><span class="aluno-numero">' + (i + 1) + '</span><span class="aluno-nome-lista">' + alunosData['89juntos']['8ano'][i] + '</span></li>';
+        }
+        html += '</ul>';
+        html += '<h4>9º Ano <span class="badge">' + alunosData['89juntos']['9ano'].length + ' alunos</span></h4>';
+        html += '<ul class="lista-alunos-moderna">';
+        for (let i = 0; i < alunosData['89juntos']['9ano'].length; i++) {
+            html += '<li><span class="aluno-numero">' + (i + 1) + '</span><span class="aluno-nome-lista">' + alunosData['89juntos']['9ano'][i] + '</span></li>';
+        }
+        html += '</ul>';
+        html += '</div>';
+    } else {
+        html += '<ul class="lista-alunos-moderna">';
+        for (let i = 0; i < alunosList.length; i++) {
+            html += '<li><span class="aluno-numero">' + (i + 1) + '</span><span class="aluno-nome-lista">' + alunosList[i] + '</span></li>';
+        }
+        html += '</ul>';
+    }
+    html += '</div>';
+    html += '</div>';
+    
+    container.innerHTML = html;
+    
+    document.getElementById('carregarTurmaMesBtn')?.addEventListener('click', () => {
+        carregarTurma(turmaId, parseInt(document.getElementById('turmaMesSelect').value));
+    });
+    
+    adicionarEventosTurma(turmaId, alunosList, disciplinas, diasNoMes, mesAtual, anoAtual);
+    atualizarDashboard();
+}
+        function adicionarEventosTurma(turmaId, alunosList, disciplinas, diasNoMes, mesAtual, anoAtual) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+                let tab = btn.dataset.tab;
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById('tab-' + tab).classList.add('active');
+            }));
+            document.querySelectorAll('.presenca-select').forEach(select => {
+                select.addEventListener('change', function() {
+                    localStorage.setItem('presenca_' + this.dataset.turma + '_' + this.dataset.aluno + '_' + this.dataset.ano + '_' + this.dataset.mes + '_' + this.dataset.dia, this.value);
+                    atualizarPercentualPresenca(this.dataset.turma, this.dataset.aluno, diasNoMes, mesAtual, anoAtual);
+                    atualizarDashboard();
+                });
+            });
+            document.querySelector('.btn-salvar-presenca')?.addEventListener('click', () => { alert('Presença salva!'); atualizarDashboard(); });
+            document.querySelectorAll('.disciplina-tab').forEach(tab => tab.addEventListener('click', () => {
+                let disciplina = tab.dataset.disciplina;
+                document.querySelectorAll('.disciplina-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                document.querySelectorAll('.disciplina-notas-content').forEach(c => c.classList.remove('active'));
+                document.querySelector('.disciplina-notas-content[data-disciplina="' + disciplina + '"]').classList.add('active');
+            }));
+            document.querySelectorAll('.nota-input-simples').forEach(input => input.addEventListener('change', function() {
+                localStorage.setItem('nota_' + this.dataset.turma + '_' + this.dataset.disciplina + '_' + this.dataset.atividade + '_' + this.dataset.aluno, this.value);
+                const row = this.closest('tr');
+                let soma = 0, count = 0;
+                row.querySelectorAll('.nota-input-simples').forEach(inp => { let v = inp.value; if(v){ soma+=parseFloat(v); count++; } });
+                row.querySelector('.media-nota').textContent = count>0 ? (soma/count).toFixed(1) : '0.0';
+                atualizarDashboard();
+            }));
+            document.querySelectorAll('.btn-add-atividade').forEach(btn => btn.addEventListener('click', function() {
+                let nome = prompt('Nome da atividade:');
+                if (nome) {
+                    let atividades = JSON.parse(localStorage.getItem('atividades_' + turmaId + '_' + this.dataset.disciplina) || '[]');
+                    atividades.push({ id: Date.now(), nome: nome });
+                    localStorage.setItem('atividades_' + turmaId + '_' + this.dataset.disciplina, JSON.stringify(atividades));
+                    carregarTurma(turmaId);
+                    atualizarDashboard();
+                }
+            }));
+            document.querySelectorAll('.btn-excluir-atividade-pequeno').forEach(btn => btn.addEventListener('click', function() {
+                if (confirm('Excluir esta atividade?')) {
+                    let atividades = JSON.parse(localStorage.getItem('atividades_' + turmaId + '_' + this.dataset.disciplina) || '[]');
+                    atividades = atividades.filter(a => a.id != this.dataset.atividadeId);
+                    localStorage.setItem('atividades_' + turmaId + '_' + this.dataset.disciplina, JSON.stringify(atividades));
+                    alunosList.forEach(aluno => localStorage.removeItem('nota_' + turmaId + '_' + this.dataset.disciplina + '_' + this.dataset.atividadeId + '_' + aluno));
+                    carregarTurma(turmaId);
+                    atualizarDashboard();
+                }
+            }));
+        }
+
+        function atualizarPercentualPresenca(turmaId, aluno, diasNoMes, mesAtual, anoAtual) {
+            let faltas = 0;
+            for (let dia=1; dia<=diasNoMes; dia++) {
+                let valor = localStorage.getItem('presenca_' + turmaId + '_' + aluno + '_' + anoAtual + '_' + (mesAtual+1) + '_' + dia);
+                if (valor === 'A') faltas++;
+            }
+            let percentual = ((diasNoMes - faltas) / diasNoMes * 100).toFixed(1);
+            const tabela = document.querySelector('.chamada-table');
+            if (tabela) {
+                const linhas = tabela.querySelectorAll('tbody tr');
+                for (let linha of linhas) {
+                    if (linha.querySelector('td:nth-child(2)').innerText === aluno) {
+                        let ultima = linha.querySelector('td:last-child');
+                        ultima.className = percentual>=75 ? 'status-ok' : (percentual>=50 ? 'status-atencao' : 'status-critico');
+                        ultima.innerText = percentual + '%';
+                        break;
+                    }
+                }
+            }
+        }
+
+        function gerarRelatorioTurma(turmaId, disciplina) {
+            let alunosList = (turmaId === '89juntos') ? [...alunosData['89juntos']['8ano'], ...alunosData['89juntos']['9ano']] : alunosData[turmaId];
+            let atividades = JSON.parse(localStorage.getItem('atividades_' + turmaId + '_' + disciplina) || '[]');
+            let html = '<h3>RELATÓRIO DA TURMA - ' + turmaNomes[turmaId] + '</h3><p><strong>Disciplina:</strong> ' + disciplina + '</p><table class="preview-table"><thead>32<th>Aluno</th>';
+            atividades.forEach(a => html += '<th>' + a.nome + '</th>');
+            html += '<th>Média</th>?</thead><tbody>';
+            alunosList.forEach(aluno => {
+                let soma = 0, count = 0;
+                html += '§<td class="aluno-nome-td">' + aluno + '§';
+                atividades.forEach(atividade => {
+                    let nota = localStorage.getItem('nota_' + turmaId + '_' + disciplina + '_' + atividade.id + '_' + aluno) || '-';
+                    if (nota !== '-') { soma += parseFloat(nota); count++; }
+                    html += '<td style="text-align:center">' + nota + '§';
+                });
+                let media = count>0 ? (soma/count).toFixed(1) : '0.0';
+                html += '<td style="text-align:center"><strong>' + media + '</strong>§ +';
+            });
+            html += '</tbody>?</div>';
+            document.getElementById('previewContent').innerHTML = html;
+        }
+
+        function gerarRelatorioFrequencia(turmaId) {
+            let alunosList = (turmaId === '89juntos') ? [...alunosData['89juntos']['8ano'], ...alunosData['89juntos']['9ano']] : alunosData[turmaId];
+            const hoje = new Date();
+            const mesAtual = hoje.getMonth();
+            const anoAtual = anoSelecionado;
+            const diasNoMes = new Date(anoAtual, mesAtual+1, 0).getDate();
+            let html = '<h3>RELATÓRIO DE FREQUÊNCIA - ' + turmaNomes[turmaId] + '</h3><p><strong>Período:</strong> ' + mesesNomes[mesAtual] + ' / ' + anoAtual + '</p><table class="preview-table"><thead>32<th>Nº</th><th>Aluno</th><th>Faltas</th><th>% Presença</th>?</thead><tbody>';
+            alunosList.forEach((aluno, idx) => {
+                let faltas = 0;
+                for (let dia=1; dia<=diasNoMes; dia++) {
+                    let valor = localStorage.getItem('presenca_' + turmaId + '_' + aluno + '_' + anoAtual + '_' + (mesAtual+1) + '_' + dia);
+                    if (valor === 'A') faltas++;
+                }
+                let percentual = ((diasNoMes - faltas) / diasNoMes * 100).toFixed(1);
+                html += '§<td style="text-align:center">'+(idx+1)+'§<td class="aluno-nome-td">'+aluno+'§<td style="text-align:center">'+faltas+'§<td style="text-align:center">'+percentual+'%§ +';
+            });
+            html += '</tbody>?</div>';
+            document.getElementById('previewContent').innerHTML = html;
+        }
+
+        function gerarRelatorioNotas(turmaId, disciplina) {
+            let alunosList = (turmaId === '89juntos') ? [...alunosData['89juntos']['8ano'], ...alunosData['89juntos']['9ano']] : alunosData[turmaId];
+            let atividades = JSON.parse(localStorage.getItem('atividades_' + turmaId + '_' + disciplina) || '[]');
+            let html = '<h3>RELATÓRIO DE NOTAS - ' + turmaNomes[turmaId] + '</h3><p><strong>Disciplina:</strong> ' + disciplina + '</p><table class="preview-table"><thead>32<th>Aluno</th>';
+            atividades.forEach(a => html += '<th>' + a.nome + '</th>');
+            html += '<th>Média</th>?</thead><tbody>';
+            alunosList.forEach(aluno => {
+                let soma = 0, count = 0;
+                html += '§<td class="aluno-nome-td">' + aluno + '§';
+                atividades.forEach(atividade => {
+                    let nota = localStorage.getItem('nota_' + turmaId + '_' + disciplina + '_' + atividade.id + '_' + aluno) || '-';
+                    if (nota !== '-') { soma += parseFloat(nota); count++; }
+                    html += '<td style="text-align:center">' + nota + '§';
+                });
+                let media = count>0 ? (soma/count).toFixed(1) : '0.0';
+                html += '<td style="text-align:center"><strong>' + media + '</strong>§ +';
+            });
+            html += '</tbody>?</div>';
+            document.getElementById('previewContent').innerHTML = html;
+        }
+
+        function showPage(pageId) {
+            const pages = ['dashboard', 'planejamento', 'turmas', 'relatorios', 'configuracoes'];
+            pages.forEach(p => document.getElementById(p+'Page').style.display = 'none');
+            document.getElementById(pageId+'Page').style.display = 'block';
+            const titles = {dashboard:'Dashboard',planejamento:'Planejamento',turmas:'Turmas',relatorios:'Relatórios',configuracoes:'Configurações'};
+            document.getElementById('pageTitle').innerText = titles[pageId];
+        }
+
+        // ========== EVENTOS DO MENU ==========
+        document.querySelectorAll('.menu-item[data-page]').forEach(item => item.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage(item.dataset.page);
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            item.classList.add('active');
+        }));
+        document.getElementById('turmasBtn')?.addEventListener('click', (e) => { e.preventDefault(); document.getElementById('submenuTurmas').classList.toggle('show'); });
+        document.querySelectorAll('.submenu-item').forEach(item => item.addEventListener('click', (e) => {
+            e.preventDefault();
+            carregarTurma(item.dataset.turma);
+            showPage('turmas');
+            document.getElementById('pageTitle').innerText = 'Turmas - ' + item.innerText;
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            document.getElementById('turmasBtn').classList.add('active');
+        }));
+        document.getElementById('sairBtn')?.addEventListener('click', (e) => { e.preventDefault(); localStorage.removeItem('logado'); window.location.href = 'index.html'; });
+        document.getElementById('carregarPlanejamentoBtn')?.addEventListener('click', carregarPlanejamento);
+        document.querySelector('.menu-item[data-page="planejamento"]')?.addEventListener('click', () => setTimeout(carregarPlanejamento, 100));
+        
+        // ========== EVENTOS DOS RELATÓRIOS ==========
+        document.querySelectorAll('.btn-relatorio').forEach(btn => btn.addEventListener('click', () => {
+            const tipo = btn.dataset.tipo;
+            const turmaId = document.getElementById('relatorioTurma').value;
+            const disciplina = document.getElementById('relatorioDisciplina').value;
+            document.querySelectorAll('.relatorio-card').forEach(c => c.classList.remove('active'));
+            btn.closest('.relatorio-card').classList.add('active');
+            if (tipo === 'turma') gerarRelatorioTurma(turmaId, disciplina);
+            else if (tipo === 'frequencia') gerarRelatorioFrequencia(turmaId);
+            else if (tipo === 'notas') gerarRelatorioNotas(turmaId, disciplina);
+        }));
+        document.getElementById('exportarPDFBtn')?.addEventListener('click', exportarParaPDF);
+        document.getElementById('exportarWordBtn')?.addEventListener('click', exportarParaWord);
+        document.getElementById('exportarBackupBtn')?.addEventListener('click', exportarBackup);
+        document.getElementById('importarBackupBtn')?.addEventListener('click', importarBackup);
+        document.getElementById('salvarConfigAno')?.addEventListener('click', salvarConfigAno);
+        
+        // ========== EVENTOS DOS CARDS DO DASHBOARD ==========
+        document.getElementById('verTurmasLink')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            const primeiraTurma = document.querySelector('.submenu-item');
+            if (primeiraTurma) {
+                primeiraTurma.click();
+            } else {
+                showPage('turmas');
+                document.getElementById('pageTitle').innerText = 'Turmas';
+            }
+        });
+        
+        document.getElementById('verGradeLink')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('planejamento');
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            document.querySelector('.menu-item[data-page="planejamento"]').classList.add('active');
+            setTimeout(carregarPlanejamento, 100);
+        });
+        
+        document.getElementById('verNotasLink')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            const primeiraTurma = document.querySelector('.submenu-item');
+            if (primeiraTurma) {
+                primeiraTurma.click();
+                setTimeout(() => {
+                    const notasTab = document.querySelector('.tab-btn[data-tab="notas"]');
+                    if (notasTab) notasTab.click();
+                }, 200);
+            } else {
+                showPage('turmas');
+                document.getElementById('pageTitle').innerText = 'Turmas';
+            }
+        });
+        
+        document.getElementById('resolverLink')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            const primeiraTurma = document.querySelector('.submenu-item');
+            if (primeiraTurma) {
+                primeiraTurma.click();
+                setTimeout(() => {
+                    const presencaTab = document.querySelector('.tab-btn[data-tab="presenca"]');
+                    if (presencaTab) presencaTab.click();
+                }, 200);
+            } else {
+                showPage('turmas');
+                document.getElementById('pageTitle').innerText = 'Turmas';
+            }
+        });
+        
+        carregarConfigAno();
+        preencherSeletorMeses();
+        console.log('Sistema carregado!');
+    </script>
+</body>
+</html>
